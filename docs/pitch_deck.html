@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETRA — Pitch Deck</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'IBM Plex Mono', 'Courier New', monospace; background: #06080B; color: #C3D0DC; overflow: hidden; }
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap');
+
+  .slide { display: none; height: 100vh; width: 100vw; flex-direction: column; justify-content: center; align-items: center; padding: 60px; position: relative; }
+  .slide.active { display: flex; }
+  .slide-num { position: absolute; bottom: 24px; right: 32px; font-size: 11px; color: #5A6B7B; }
+  .nav { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 100; }
+  .nav button { background: #16202C; border: 1px solid #16202C; color: #5A6B7B; padding: 6px 16px; font-family: inherit; font-size: 11px; cursor: pointer; border-radius: 4px; }
+  .nav button:hover { color: #C3D0DC; border-color: #5A6B7B; }
+  .nav .counter { color: #5A6B7B; font-size: 11px; padding: 6px 12px; }
+
+  .cyan { color: #00C8F0; }
+  .amber { color: #FFB020; }
+  .red { color: #FF3B5C; }
+  .green { color: #22D38A; }
+  .muted { color: #5A6B7B; }
+
+  .logo { font-size: 72px; font-weight: 700; letter-spacing: 0.2em; color: #00C8F0; text-shadow: 0 0 40px rgba(0,200,240,0.5); }
+  .subtitle { font-size: 13px; letter-spacing: 0.3em; color: #5A6B7B; margin-top: 12px; }
+  .tag { font-size: 11px; letter-spacing: 0.2em; color: #5A6B7B; margin-top: 32px; }
+
+  .slide-title { font-size: 11px; letter-spacing: 0.3em; color: #5A6B7B; margin-bottom: 16px; text-align: center; }
+  h2 { font-size: 32px; font-weight: 600; margin-bottom: 8px; text-align: center; }
+  h2 .accent { color: #00C8F0; }
+  .desc { font-size: 13px; color: #5A6B7B; text-align: center; max-width: 600px; line-height: 1.8; margin-bottom: 40px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 800px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; width: 100%; max-width: 900px; }
+  .card { background: #0A0E14; border: 1px solid #16202C; border-radius: 8px; padding: 20px; }
+  .card .label { font-size: 10px; letter-spacing: 0.2em; color: #5A6B7B; margin-bottom: 8px; }
+  .card .value { font-size: 28px; font-weight: 700; }
+  .card .body { font-size: 12px; color: #5A6B7B; margin-top: 8px; line-height: 1.6; }
+
+  .divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, #00C8F0, transparent); margin: 20px 0; }
+
+  .formula { background: #0A0E14; border: 1px solid #16202C; border-radius: 8px; padding: 24px 32px; font-size: 15px; text-align: center; max-width: 700px; line-height: 2; }
+  .formula .w { color: #00C8F0; font-weight: 600; }
+
+  .contrast { display: flex; gap: 40px; align-items: center; justify-content: center; }
+  .big-num { font-size: 80px; font-weight: 700; line-height: 1; }
+  .vs { font-size: 24px; color: #5A6B7B; }
+
+  .stack-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .pill { background: rgba(0,200,240,0.08); border: 1px solid rgba(0,200,240,0.2); color: #00C8F0; padding: 6px 14px; border-radius: 100px; font-size: 11px; }
+
+  .timeline { display: flex; flex-direction: column; gap: 12px; max-width: 700px; width: 100%; }
+  .tl-item { display: flex; gap: 16px; align-items: flex-start; }
+  .tl-num { background: #00C8F0; color: #06080B; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .tl-text { font-size: 13px; line-height: 1.6; }
+  .tl-text strong { color: #C3D0DC; }
+
+  .line { width: 60px; height: 2px; background: #00C8F0; margin: 16px auto; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Title -->
+<div class="slide active" id="s1">
+  <div class="logo">NETRA</div>
+  <div class="subtitle">NETWORK FOR ENHANCED TRAFFIC RECOGNITION & ANALYSIS</div>
+  <div class="divider" style="max-width:400px; margin: 24px auto;"></div>
+  <div class="tag">FLIPKART GRIDLOCK HACKATHON 2.0 &nbsp;·&nbsp; ROUND 2</div>
+  <div class="tag" style="margin-top: 8px;">BENGALURU TRAFFIC INTELLIGENCE COMMAND CONSOLE</div>
+  <div class="slide-num">1 / 6</div>
+</div>
+
+<!-- Slide 2: Problem -->
+<div class="slide" id="s2">
+  <div class="slide-title">THE PROBLEM</div>
+  <h2>1,007 incidents. <span class="accent">Zero ranking.</span></h2>
+  <div class="desc">
+    Bengaluru Traffic Police use ASTrAM to log incidents — but every incident appears flat.<br>
+    No priority score. No clearance estimate. No officer recommendation.<br>
+    Dispatchers make life-or-death deployment decisions on gut feel alone.
+  </div>
+  <div class="grid3" style="max-width: 700px;">
+    <div class="card">
+      <div class="label">DAILY INCIDENTS</div>
+      <div class="value cyan">1,007</div>
+      <div class="body">Active right now. All treated equally by current system.</div>
+    </div>
+    <div class="card">
+      <div class="label">CORRIDORS AFFECTED</div>
+      <div class="value amber">47</div>
+      <div class="body">Named corridors. No frequency weighting in ASTrAM.</div>
+    </div>
+    <div class="card">
+      <div class="label">DECISION SUPPORT</div>
+      <div class="value red">ZERO</div>
+      <div class="body">No ML scoring, no clearance prediction, no manpower calc.</div>
+    </div>
+  </div>
+  <div class="slide-num">2 / 6</div>
+</div>
+
+<!-- Slide 3: Solution -->
+<div class="slide" id="s3">
+  <div class="slide-title">THE SOLUTION</div>
+  <h2>A <span class="accent">command intelligence layer</span><br>on top of ASTrAM</h2>
+  <div class="desc">NETRA scores every incident, ranks them by real-world impact, and speaks the dispatch — so officers act on data, not instinct.</div>
+  <div class="formula">
+    <div class="muted" style="font-size:11px; margin-bottom:12px;">IMPACT SCORE FORMULA</div>
+    <span class="w">0.32</span> × clearance_time &nbsp;+&nbsp;
+    <span class="w">0.22</span> × corridor_freq &nbsp;+&nbsp;
+    <span class="w">0.18</span> × road_closure &nbsp;+&nbsp;
+    <span class="w">0.14</span> × crowd_risk &nbsp;+&nbsp;
+    <span class="w">0.14</span> × severity
+    <div class="muted" style="font-size:11px; margin-top:12px;">× 100 → score 0–100 → tier: CRITICAL / HIGH / MODERATE / LOW</div>
+  </div>
+  <div class="stack-row" style="margin-top: 28px;">
+    <span class="pill">ML Clearance Model</span>
+    <span class="pill">Impact Scoring</span>
+    <span class="pill">Voice Dispatch</span>
+    <span class="pill">Event Risk Assessment</span>
+    <span class="pill">Offline-Safe</span>
+  </div>
+  <div class="slide-num">3 / 6</div>
+</div>
+
+<!-- Slide 4: The Number -->
+<div class="slide" id="s4">
+  <div class="slide-title">THE CHINNASWAMY CONTRAST</div>
+  <h2>Tonight's RCB match. <span class="red">8.6x capacity.</span></h2>
+  <div class="contrast" style="margin: 32px 0;">
+    <div style="text-align:center;">
+      <div class="big-num red">79</div>
+      <div class="muted" style="font-size:12px; margin-top:8px; letter-spacing:0.2em;">OFFICERS ASSIGNED</div>
+    </div>
+    <div class="vs">vs</div>
+    <div style="text-align:center;">
+      <div class="big-num green">515</div>
+      <div class="muted" style="font-size:12px; margin-top:8px; letter-spacing:0.2em;">NETRA RECOMMENDS</div>
+    </div>
+  </div>
+  <div class="card" style="max-width: 600px; text-align:center;">
+    <div class="body">
+      300,000 expected crowd &nbsp;·&nbsp; 35,000 venue capacity<br>
+      <span class="amber">8.57× overcapacity</span> &nbsp;·&nbsp; 43 active incidents within 3km<br><br>
+      <span class="muted">NETRA detected this automatically from ASTrAM data.<br>No manual input required.</span>
+    </div>
+  </div>
+  <div class="slide-num">4 / 6</div>
+</div>
+
+<!-- Slide 5: Tech -->
+<div class="slide" id="s5">
+  <div class="slide-title">TECHNICAL ARCHITECTURE</div>
+  <h2>Real data. <span class="accent">Real ML. Real speech.</span></h2>
+  <div class="timeline" style="margin-top: 24px;">
+    <div class="tl-item">
+      <div class="tl-num">1</div>
+      <div class="tl-text"><strong>8,173 ASTrAM rows</strong> loaded at startup. Cause normalized, timestamps parsed, clearance derived via fallback chain.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-num">2</div>
+      <div class="tl-text"><strong>HistGradientBoostingRegressor</strong> trained on 7,166 closed incidents. Predicts clearance time. Blended 50/50 with cause median for stability.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-num">3</div>
+      <div class="tl-text"><strong>Impact formula</strong> scores all 1,007 active incidents. 84 critical, 683 high, 233 moderate, 7 low.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-num">4</div>
+      <div class="tl-text"><strong>FastAPI</strong> serves 10 REST endpoints. <strong>Next.js</strong> canvas map renders 1,007 dots at 60fps with radar sweep.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-num">5</div>
+      <div class="tl-text"><strong>Web Speech API</strong> reads dispatch aloud. Zero API key. Works offline. GO LIVE auto-announces top 5 incidents every shift.</div>
+    </div>
+  </div>
+  <div class="slide-num">5 / 6</div>
+</div>
+
+<!-- Slide 6: Close -->
+<div class="slide" id="s6">
+  <div class="muted" style="font-size:11px; letter-spacing:0.3em; margin-bottom: 32px;">WHAT WE BUILT</div>
+  <div class="grid3" style="max-width: 800px; margin-bottom: 32px;">
+    <div class="card" style="text-align:center;">
+      <div class="value cyan">7,166</div>
+      <div class="label" style="margin-top:8px;">TRAINING SAMPLES</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="value red">84</div>
+      <div class="label" style="margin-top:8px;">CRITICAL NOW</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="value green">0</div>
+      <div class="label" style="margin-top:8px;">EXTERNAL APIS</div>
+    </div>
+  </div>
+  <div class="logo" style="font-size:48px;">NETRA</div>
+  <div class="line"></div>
+  <div class="subtitle">THE EYE IS ONLINE</div>
+  <div class="muted" style="font-size:11px; margin-top: 24px; letter-spacing: 0.15em;">
+    Python · FastAPI · scikit-learn · Next.js · Canvas · Web Speech API
+  </div>
+  <div class="slide-num">6 / 6</div>
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button onclick="prev()">&#8592; PREV</button>
+  <span class="counter" id="counter">1 / 6</span>
+  <button onclick="next()">NEXT &#8594;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let cur = 0;
+  function show(n) {
+    slides[cur].classList.remove('active');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('active');
+    document.getElementById('counter').textContent = `${cur+1} / ${slides.length}`;
+  }
+  function next() { show(cur + 1); }
+  function prev() { show(cur - 1); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'Space') next();
+    if (e.key === 'ArrowLeft') prev();
+  });
+</script>
+</body>
+</html>
